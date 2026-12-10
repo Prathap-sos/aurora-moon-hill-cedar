@@ -14,6 +14,7 @@ import { Route as AccountRouteImport } from './routes/account'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BespokeRouteImport } from './routes/bespoke'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CmsRouteImport } from './routes/cms'
 import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as FinderRouteImport } from './routes/finder'
 import { Route as JournalRouteImport } from './routes/journal'
@@ -47,6 +48,11 @@ const BespokeRoute = BespokeRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CmsRoute = CmsRouteImport.update({
+  id: '/cms',
+  path: '/cms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionRoute = CollectionRouteImport.update({
@@ -101,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/bespoke': typeof BespokeRoute
   '/checkout': typeof CheckoutRoute
+  '/cms': typeof CmsRoute
   '/collection': typeof CollectionRoute
   '/finder': typeof FinderRoute
   '/journal': typeof JournalRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/bespoke': typeof BespokeRoute
   '/checkout': typeof CheckoutRoute
+  '/cms': typeof CmsRoute
   '/collection': typeof CollectionRoute
   '/finder': typeof FinderRoute
   '/journal': typeof JournalRoute
@@ -134,6 +142,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/bespoke': typeof BespokeRoute
   '/checkout': typeof CheckoutRoute
+  '/cms': typeof CmsRoute
   '/collection': typeof CollectionRoute
   '/finder': typeof FinderRoute
   '/journal': typeof JournalRoute
@@ -152,6 +161,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/bespoke'
     | '/checkout'
+    | '/cms'
     | '/collection'
     | '/finder'
     | '/journal'
@@ -168,6 +178,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/bespoke'
     | '/checkout'
+    | '/cms'
     | '/collection'
     | '/finder'
     | '/journal'
@@ -184,6 +195,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/bespoke'
     | '/checkout'
+    | '/cms'
     | '/collection'
     | '/finder'
     | '/journal'
@@ -201,6 +213,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   BespokeRoute: typeof BespokeRoute
   CheckoutRoute: typeof CheckoutRoute
+  CmsRoute: typeof CmsRoute
   CollectionRoute: typeof CollectionRoute
   FinderRoute: typeof FinderRoute
   JournalRoute: typeof JournalRoute
@@ -247,6 +260,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cms': {
+      id: '/cms'
+      path: '/cms'
+      fullPath: '/cms'
+      preLoaderRoute: typeof CmsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collection': {
@@ -321,6 +341,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   BespokeRoute: BespokeRoute,
   CheckoutRoute: CheckoutRoute,
+  CmsRoute: CmsRoute,
   CollectionRoute: CollectionRoute,
   FinderRoute: FinderRoute,
   JournalRoute: JournalRoute,

@@ -105,3 +105,43 @@ export const advanceOrder = createServerFn({ method: "POST" })
     if (i < stages.length - 1) order.status = stages[i + 1];
     return { ...order };
   });
+
+export type CmsPage = {
+  id: string;
+  label: string;
+  path: string;
+  headline: string;
+  body: string;
+  cta: string;
+  status: "draft" | "published";
+};
+
+const pages: CmsPage[] = [
+  { id: "PG-01", label: "Home", path: "/", headline: "Sleep, curated. Not supplied.", body: "Mattresses, pillows, and covers cut for three markets.", cta: "Explore the collection", status: "published" },
+  { id: "PG-03", label: "Collection", path: "/collection", headline: "The library", body: "Hand-feel, firmness, and size, filtered without a countdown.", cta: "Refine", status: "published" },
+  { id: "PG-05", label: "Finder", path: "/finder", headline: "Find your foundation", body: "Posture, firmness, climate. No ratings.", cta: "Add to bag", status: "published" },
+  { id: "PG-17", label: "Journal", path: "/journal", headline: "The Journal", body: "Sleep science and cloth, set in a quiet column.", cta: "Read", status: "draft" },
+];
+
+export const listPages = createServerFn({ method: "GET" }).handler(async () => pages.map((p) => ({ ...p })));
+
+export const savePage = createServerFn({ method: "POST" })
+  .validator(
+    z.object({
+      id: z.string(),
+      headline: z.string().min(1),
+      body: z.string(),
+      cta: z.string().min(1),
+      status: z.enum(["draft", "published"]),
+    }),
+  )
+  .handler(async ({ data }) => {
+    const page = pages.find((p) => p.id === data.id);
+    if (!page) throw new Error("Unknown page");
+    page.headline = data.headline;
+    page.body = data.body;
+    page.cta = data.cta;
+    page.status = data.status;
+    return { ...page };
+  });
+

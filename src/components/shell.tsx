@@ -200,6 +200,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <Link to="/journal">Journal</Link>
               <Link to="/trade">Trade</Link>
               <Link to="/admin" search={{ tab: "overview" }}>Atelier admin</Link>
+              <Link to="/cms">Content studio</Link>
               <Link to="/orders">Orders</Link>
             </div>
           </div>

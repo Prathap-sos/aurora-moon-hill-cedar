@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { adjustStock, advanceOrder, getAtelier, type AtelierOrder, type StockRow } from "@/lib/atelier.functions";
 import { formatMoney, type MarketId } from "@/lib/market";
@@ -41,6 +41,7 @@ function AdminPage() {
             {t}
           </button>
         ))}
+        <Link to="/cms" className="border border-stone px-3 py-2">pages</Link>
       </div>
 
       {tab === "overview" && (
