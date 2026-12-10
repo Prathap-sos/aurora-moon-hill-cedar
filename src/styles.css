@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,460;9..144,560&family=Outfit:wght@300;400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-chalk: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-ink: #1c1c1c;
+  --color-ink-soft: #5e584f;
+  --color-bronze: #6e5a40;
+  --color-bronze-muted: #8b7355;
+  --color-stone: #e2ddd3;
+  --color-stone-deep: #cfc6b8;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Outfit", "Helvetica Neue", system-ui, sans-serif;
+  --radius-card: 2px;
+}
+
+@layer base {
+  html {
+    background: var(--color-chalk);
+    color: var(--color-ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-chalk);
+    color: var(--color-ink);
+    min-height: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: #e7dfd2;
+    color: var(--color-ink);
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@keyframes loom {
+  0% {
+    transform: translateX(-12%);
+  }
+  100% {
+    transform: translateX(12%);
+  }
+}
+
+.loom-sheen {
+  animation: loom 7s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loom-sheen,
+  .rise {
+    animation: none;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rise {
+  animation: rise 0.55s ease both;
+}

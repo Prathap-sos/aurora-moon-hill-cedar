@@ -1,0 +1,1648 @@
+<title>Nuvra Sleep — Light Glassmorphic Sleep Tech • Engineered in Germany</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#FBF9F6',
+            porcelain: '#F4F1EC',
+            ink: '#0F172A',
+            muted: '#475569',
+            twilight: '#131D33',
+            coral: '#FF6B35',
+            coralHover: '#F0551E',
+            champagne: '#FFF5EE',
+            tealTrust: '#0D9488',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --alabaster: #FBF9F6;
+      --ink: #0F172A;
+    }
+
+    body {
+      background: linear-gradient(180deg, #FDFCFB 0%, #FBF9F6 48%, #F5F1EB 100%);
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Soft Daylight Ambient Light-Orbs behind Frosted Glass */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.75;
+      animation: driftOrb 18s ease-in-out infinite alternate;
+    }
+    @keyframes driftOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(32px, -24px, 0) scale(1.06); }
+    }
+
+    /* Daylight Frosted Glass Surface Tiers */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(15, 23, 42, 0.085);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+        0 14px 36px -12px rgba(15, 23, 42, 0.08);
+      color: #0F172A;
+    }
+
+    .glass-panel-hover {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.25s ease,
+                  border-color 0.25s ease,
+                  box-shadow 0.3s ease;
+    }
+    .glass-panel-hover:hover {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(255, 107, 53, 0.35);
+      transform: translateY(-4px);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 22px 44px -14px rgba(15, 23, 42, 0.13);
+    }
+
+    /* Warm Champagne Light Frosted Glass Tier */
+    .glass-light {
+      background: linear-gradient(135deg, rgba(255, 250, 245, 0.92), rgba(255, 237, 224, 0.84));
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
+        0 16px 40px -14px rgba(15, 23, 42, 0.1);
+      color: #0F172A;
+    }
+
+    /* Bright Frosted Header & Drawer Surface */
+    .glass-header {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid rgba(15, 23, 42, 0.085);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 10px 28px -10px rgba(15, 23, 42, 0.08);
+      color: #0F172A;
+    }
+
+    /* Daylight Frosted Pill & Specular Button */
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      color: #0F172A;
+    }
+
+    .btn-coral-glow {
+      background: linear-gradient(135deg, #FF7844, #FF5719);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 12px 24px -6px rgba(255, 107, 53, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-coral-glow:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 16px 30px -6px rgba(255, 107, 53, 0.55);
+    }
+
+    /* Editorial Kinetic Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slow Rotating Glass Seal */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-seal {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    /* Floating Layer Hover */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-layer {
+      animation: floatSoft 4.8s ease-in-out infinite;
+    }
+
+    /* Motion Drop Test Simulation */
+    @keyframes dropSphere {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(34px); }
+    }
+    .drop-active {
+      animation: dropSphere 1.2s cubic-bezier(0.55, 0.05, 0.68, 0.19) infinite;
+    }
+
+    /* Light Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F4F1EC; }
+    ::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.2); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF6B35; }
+  </style>
+</head>
+<body class="antialiased selection:bg-coral selection:text-white relative">
+
+  <!-- SOFT DAYLIGHT AMBIENT LIGHT ORBS -->
+  <div class="ambient-orb w-[540px] h-[540px] bg-[#FF6B35]/12 -top-24 -left-24"></div>
+  <div class="ambient-orb w-[620px] h-[620px] bg-[#38BDF8]/12 top-[22%] right-[-140px]" style="animation-delay: -5s;"></div>
+  <div class="ambient-orb w-[560px] h-[560px] bg-[#FBBF24]/14 top-[56%] left-[-120px]" style="animation-delay: -9s;"></div>
+  <div class="ambient-orb w-[580px] h-[580px] bg-[#2DD4BF]/10 bottom-[6%] right-[8%]" style="animation-delay: -13s;"></div>
+
+  <!-- 1A. DAYLIGHT FROSTED ANNOUNCEMENT BAR -->
+  <div class="relative z-50 bg-white/80 backdrop-blur-md border-b border-slate-900/10 text-xs sm:text-sm py-2.5 px-4 text-center">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-slate-800">
+      <span class="inline-flex items-center gap-2 font-medium tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-coral animate-ping"></span>
+        <span>Festive Sleep Sale Live • Use Code:</span>
+        <button onclick="copyCoupon('FIRST50')" class="glass-pill hover:bg-coral hover:text-white hover:border-coral text-slate-900 font-display font-bold px-3 py-0.5 rounded-full transition-all cursor-pointer" title="Click to copy code">
+          FIRST50
+        </button>
+        <span class="hidden sm:inline text-slate-600">for Extra ₹2,500 OFF on Prepaid Orders</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- 1B. FLOATING FROSTED LIGHT STICKY NAVBAR -->
+  <header class="sticky top-3 z-40 px-3 sm:px-6 lg:px-8 pt-2">
+    <div class="max-w-7xl mx-auto glass-header rounded-full px-4 sm:px-7 h-16 sm:h-[70px] flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-coral to-amber-500 flex items-center justify-center text-white font-display font-extrabold text-lg shadow-md shadow-coral/25 group-hover:scale-105 transition-transform">
+          N
+        </div>
+        <div class="leading-none">
+          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">Nuvra<span class="text-coral">.</span></span>
+          <span class="block text-[9px] uppercase tracking-[0.22em] text-slate-500 font-semibold">German Sleep Tech</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <a href="#mattresses" class="hover:text-coral transition-colors">Mattresses</a>
+        <a href="#accessories" class="hover:text-coral transition-colors">Pillows &amp; Bedding</a>
+        <a href="#combos" class="hover:text-coral transition-colors flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>Combos &amp; Beds
+        </a>
+        <a href="#awards" class="hover:text-coral transition-colors">Awards</a>
+        <a href="#technology" class="hover:text-coral transition-colors">5-Layer Tech</a>
+        <a href="#reviews" class="hover:text-coral transition-colors">Reviews</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button onclick="toggleSearch()" aria-label="Search products" class="p-2.5 rounded-full hover:bg-slate-900/5 text-slate-700 hover:text-slate-900 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+
+        <button onclick="openQuizModal()" class="hidden md:inline-flex items-center gap-1.5 glass-pill hover:bg-white text-xs font-display font-bold text-slate-900 px-4 py-2 rounded-full transition-all cursor-pointer">
+          <span>✨ Sleep Quiz</span>
+        </button>
+
+        <!-- Cart Trigger -->
+        <button onclick="toggleCart(true)" aria-label="Open Cart" class="relative p-2.5 rounded-full glass-pill hover:bg-white text-slate-900 transition-all cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-coral text-white text-[11px] font-bold flex items-center justify-center shadow-md shadow-coral/40">
+            1
+          </span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden p-2.5 rounded-full hover:bg-slate-900/5 text-slate-900 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Light Search Bar -->
+    <div id="search-bar" class="hidden max-w-2xl mx-auto mt-2 glass-header rounded-2xl p-3">
+      <div class="flex items-center gap-3">
+        <input id="search-input" type="text" placeholder="Search Orthopedic, Hybrid, Cooling Gel, Teak Bed..." class="w-full px-4 py-2.5 rounded-full bg-white/90 border border-slate-900/10 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-coral" onkeyup="handleSearch(event)">
+        <button onclick="toggleSearch()" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 cursor-pointer">Close</button>
+      </div>
+    </div>
+
+    <!-- Mobile Frosted Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass-header rounded-3xl p-5 space-y-2.5 text-sm font-semibold text-slate-800">
+      <a href="#mattresses" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-coral">Mattresses</a>
+      <a href="#accessories" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-coral">Pillows &amp; Bedding</a>
+      <a href="#combos" onclick="toggleMobileMenu()" class="block py-1.5 text-coral">● Sleep Combos &amp; Teak Beds</a>
+      <a href="#awards" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-coral">Global Awards</a>
+      <a href="#technology" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-coral">5-Layer Tech Explorer</a>
+      <a href="#reviews" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-coral">Verified Reviews</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- 1. SPLIT ASYMMETRIC DAYLIGHT HERO -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left Warm Frosted Champagne-Glass Card (5 cols) -->
+        <div class="lg:col-span-5 glass-light rounded-[32px] p-6 sm:p-8 lg:p-9 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -top-16 -right-16 w-52 h-52 rounded-full bg-coral/15 blur-2xl pointer-events-none"></div>
+
+          <div>
+            <!-- German Engineering 2026 Badge -->
+            <div class="inline-flex items-center gap-2 bg-white/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-900/10 mb-5 shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-coral"></span>
+              <span class="font-display font-bold text-[11px] uppercase tracking-wider text-slate-900">German Engineering 2026</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl xl:text-[42px] text-slate-900 leading-[1.12] tracking-tight mb-3">
+              Wake Up Recharged.<br/>Engineered for Deep Sleep.
+            </h1>
+
+            <!-- Rating & Social Proof -->
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 mb-4">
+              <span class="bg-amber-400/25 text-amber-900 px-2.5 py-0.5 rounded-full">4.9 ★</span>
+              <span>(14,200+ Indian Sleepers)</span>
+            </div>
+
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 font-medium mb-5">
+              <li class="flex items-center gap-2"><span class="text-tealTrust font-extrabold">✓</span><span>Ortho-aligned spine support &amp; zero partner motion</span></li>
+              <li class="flex items-center gap-2"><span class="text-tealTrust font-extrabold">✓</span><span>Breathable cooling layers built for warm Indian nights</span></li>
+            </ul>
+
+            <!-- Individual Frosted Glass Countdown Tiles -->
+            <div class="mb-6">
+              <span class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-600 mb-2">Seasonal Offer Ends In</span>
+              <div class="grid grid-cols-4 gap-2 max-w-xs" id="hero-countdown-tiles">
+                <div class="bg-white/85 backdrop-blur-md border border-white rounded-2xl py-2 text-center shadow-2xs">
+                  <span id="cd-days" class="font-display font-extrabold text-lg text-slate-900 block leading-none">05</span>
+                  <span class="text-[9px] font-bold uppercase text-slate-500">Days</span>
+                </div>
+                <div class="bg-white/85 backdrop-blur-md border border-white rounded-2xl py-2 text-center shadow-2xs">
+                  <span id="cd-hours" class="font-display font-extrabold text-lg text-slate-900 block leading-none">21</span>
+                  <span class="text-[9px] font-bold uppercase text-slate-500">Hrs</span>
+                </div>
+                <div class="bg-white/85 backdrop-blur-md border border-white rounded-2xl py-2 text-center shadow-2xs">
+                  <span id="cd-mins" class="font-display font-extrabold text-lg text-slate-900 block leading-none">26</span>
+                  <span class="text-[9px] font-bold uppercase text-slate-500">Min</span>
+                </div>
+                <div class="bg-white/85 backdrop-blur-md border border-white rounded-2xl py-2 text-center shadow-2xs">
+                  <span id="cd-secs" class="font-display font-extrabold text-lg text-coral block leading-none">42</span>
+                  <span class="text-[9px] font-bold uppercase text-slate-500">Sec</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#mattresses" class="btn-coral-glow inline-flex items-center gap-2 text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-full">
+                <span>Shop Mattresses — Up to 55% Off</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <button onclick="openQuizModal()" class="glass-pill hover:bg-white text-slate-900 font-display font-bold text-xs px-5 py-4 rounded-full cursor-pointer transition-colors">
+                Take Sleep Quiz
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom EMI & Free Pillow Strip -->
+          <div class="mt-7 pt-4 border-t border-slate-900/10 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-slate-800">
+            <span>✓ 0% No-Cost EMI from ₹1,166/mo</span>
+            <span class="bg-tealTrust/15 text-teal-900 font-bold px-2.5 py-1 rounded-full">+ Free Pillows</span>
+          </div>
+        </div>
+
+        <!-- Right Sunlit Twilight Contrast Showcase Card (7 cols) -->
+        <div class="lg:col-span-7 bg-gradient-to-br from-[#16223C] via-[#131D33] to-[#0E1628] border border-slate-900/10 rounded-[32px] p-6 sm:p-8 lg:p-10 relative overflow-hidden flex flex-col justify-between min-h-[430px] shadow-[0_20px_48px_-14px_rgba(15,23,42,0.18)]">
+          <div class="absolute -top-20 right-10 w-72 h-72 rounded-full bg-sky-400/20 blur-3xl pointer-events-none"></div>
+          <div class="absolute bottom-0 left-8 w-64 h-64 rounded-full bg-coral/20 blur-3xl pointer-events-none"></div>
+
+          <!-- Top Header + Rotating Glass Discount Seal -->
+          <div class="relative z-10 flex items-start justify-between gap-4">
+            <div>
+              <span class="bg-white/15 backdrop-blur-md border border-white/20 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300 px-3.5 py-1 rounded-full mb-3">
+                ★ Flagship Cooling Series
+              </span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight">
+                Nuvra Luxe Cooling Gel
+              </h2>
+              <p class="text-slate-200 text-xs sm:text-sm mt-1.5 max-w-md">
+                Open-cell Airgocell® + thermo-conductive graphite micro-beads engineered for tropical Indian nights.
+              </p>
+            </div>
+
+            <!-- Rotating Frosted Glass Seal -->
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center shrink-0">
+              <svg class="w-full h-full spin-seal text-white/20" viewBox="0 0 120 120">
+                <path fill="currentColor" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" d="M60 2 L71 10 L85 7 L91 20 L105 23 L105 37 L116 46 L110 59 L116 72 L105 81 L105 95 L91 98 L85 111 L71 108 L60 116 L49 108 L35 111 L29 98 L15 95 L15 81 L4 72 L10 59 L4 46 L15 37 L15 23 L29 20 L35 7 L49 10 Z"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center leading-none">
+                <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-200">Up To</span>
+                <span class="font-display font-extrabold text-xl sm:text-2xl text-coral my-0.5">55%</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-white">OFF</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Isometric Mattress SVG -->
+          <div class="relative z-10 my-4 flex flex-col items-center">
+            <div class="w-full max-w-xl float-layer">
+              <svg viewBox="0 0 640 235" class="w-full h-auto drop-shadow-[0_22px_30px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="60,182 330,228 585,162 315,122" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+                <polygon points="60,182 330,228 330,236 60,190" fill="#1E293B"/>
+                <polygon points="330,228 585,162 585,170 330,236" fill="#0F172A"/>
+
+                <polygon points="75,158 330,202 570,140 315,101" fill="#334155"/>
+                <polygon points="75,158 330,202 330,220 75,176" fill="#1E293B"/>
+                <polygon points="330,202 570,140 570,158 330,220" fill="#0F172A"/>
+
+                <polygon points="75,134 330,178 570,116 315,77" fill="#FF8A5B"/>
+                <polygon points="75,134 330,178 330,194 75,150" fill="#FF6B35"/>
+                <polygon points="330,178 570,116 570,132 330,194" fill="#D94E1F"/>
+
+                <polygon points="75,110 330,154 570,92 315,53" fill="#BAE6FD"/>
+                <polygon points="75,110 330,154 330,169 75,125" fill="#7DD3FC"/>
+                <polygon points="330,154 570,92 570,107 330,169" fill="#38BDF8"/>
+
+                <polygon points="75,82 330,126 570,64 315,25" fill="#FFFFFF"/>
+                <polygon points="75,82 330,126 330,142 75,98" fill="#F8FAFC"/>
+                <polygon points="330,126 570,64 570,80 330,142" fill="#E2E8F0"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bottom Telemetry Pills + Quick Add -->
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-2 rounded-full text-xs font-semibold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                0% Motion Transfer
+              </span>
+              <span class="bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-2 rounded-full text-xs font-semibold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-300"></span>
+                4°C Cooler Gel Foam
+              </span>
+            </div>
+
+            <button onclick="addToCart('Nuvra Luxe Cooling Gel Mattress', 15990, 28999, 'Queen (78x60x8 in)')" class="btn-coral-glow text-white font-display font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full cursor-pointer">
+              + Quick Add ₹15,990
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. 4-PILLAR FROSTED LIGHT TRUST STRIP -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 reveal">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-panel glass-panel-hover rounded-2xl p-5 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-coral/10 text-coral flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-sm text-slate-900">100-Night Trial</p>
+            <p class="text-xs text-slate-600">100% refund, zero questions</p>
+          </div>
+        </div>
+
+        <div class="glass-panel glass-panel-hover rounded-2xl p-5 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-tealTrust/10 text-tealTrust flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-sm text-slate-900">0% No-Cost EMI</p>
+            <p class="text-xs text-slate-600">All major cards &amp; UPI EMI</p>
+          </div>
+        </div>
+
+        <div class="glass-panel glass-panel-hover rounded-2xl p-5 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/10 text-sky-700 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-sm text-slate-900">Free Delivery</p>
+            <p class="text-xs text-slate-600">Pan-India doorstep shipping</p>
+          </div>
+        </div>
+
+        <div class="glass-panel glass-panel-hover rounded-2xl p-5 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-800 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-sm text-slate-900">10-Year Warranty</p>
+            <p class="text-xs text-slate-600">Sag-free German foam core</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 2026 GERMAN EXCELLENCE AWARD BANNER -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 reveal">
+      <div class="glass-light rounded-3xl p-6 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-5">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 p-0.5 shadow-md shrink-0">
+            <div class="w-full h-full rounded-[14px] bg-white flex flex-col items-center justify-center text-center">
+              <span class="text-[9px] font-extrabold uppercase tracking-wider text-amber-700">ADG #1</span>
+              <span class="font-display font-extrabold text-xl text-slate-900 leading-none my-0.5">2026</span>
+              <span class="text-[8px] font-bold uppercase text-slate-500">Germany</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-coral">Independent Consumer Benchmark</span>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl lg:text-3xl text-slate-900 mt-0.5">
+              Customer Service Excellence Award — 2026 ADG, Germany
+            </h2>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 justify-center md:justify-end">
+          <span class="bg-white/80 border border-slate-900/10 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full">#1 Comfort</span>
+          <span class="bg-white/80 border border-slate-900/10 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full">#1 Spine Support</span>
+          <span class="bg-white/80 border border-slate-900/10 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full">#1 Cooling</span>
+          <span class="bg-white/80 border border-slate-900/10 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full">#1 Durability</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 5-COLUMN CELEBRITY & CREATOR LIGHT STORY CARDS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 reveal">
+      <div class="text-center mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-coral">Real Sleep Stories</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">
+          Mattress of the Superstars
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div onclick="openStoryModal('Shruti H.', 'Actor & Singer', 'Nuvra Hybrid Pocket-Spring', 'Late-night shoots used to leave my lower back stiff. Switching to Nuvra transformed my deep sleep recovery within three nights.')" class="group cursor-pointer glass-panel glass-panel-hover rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-gradient-to-br from-rose-100 via-amber-50 to-white relative flex items-center justify-center p-4">
+            <div class="w-20 h-20 rounded-full bg-white border border-slate-900/10 shadow-sm flex items-center justify-center text-slate-900 font-display font-extrabold text-xl">SH</div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-white text-slate-900 border border-slate-900/10 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-coral group-hover:text-white transition-all">
+                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              </div>
+            </div>
+            <span class="absolute top-3 left-3 glass-pill text-[10px] font-bold text-slate-800 px-2.5 py-1 rounded-full">✓ Verified Creator</span>
+            <span class="absolute bottom-3 left-3 bg-coral text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">Hybrid Spring</span>
+          </div>
+          <div class="p-3.5 text-center bg-white/60">
+            <p class="font-display font-bold text-sm text-slate-900">Shruti H.</p>
+            <p class="text-[11px] text-slate-500">Actor &amp; Musician</p>
+          </div>
+        </div>
+
+        <div onclick="openStoryModal('R. Ashwin', 'International Cricketer', 'Nuvra Wave Ortho-Plus', 'Recovery between test matches relies on spinal decompression. Nuvra’s 7-zone orthopedic support keeps my shoulders and back aligned.')" class="group cursor-pointer glass-panel glass-panel-hover rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-gradient-to-br from-orange-100 via-amber-50 to-white relative flex items-center justify-center p-4">
+            <div class="w-20 h-20 rounded-full bg-white border border-slate-900/10 shadow-sm flex items-center justify-center text-slate-900 font-display font-extrabold text-xl">RA</div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-white text-slate-900 border border-slate-900/10 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-coral group-hover:text-white transition-all">
+                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              </div>
+            </div>
+            <span class="absolute top-3 left-3 glass-pill text-[10px] font-bold text-amber-900 px-2.5 py-1 rounded-full">★ Athlete Pick</span>
+            <span class="absolute bottom-3 left-3 bg-slate-900 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">Wave Ortho-Plus</span>
+          </div>
+          <div class="p-3.5 text-center bg-white/60">
+            <p class="font-display font-bold text-sm text-slate-900">R. Ashwin</p>
+            <p class="text-[11px] text-slate-500">Indian Cricketer</p>
+          </div>
+        </div>
+
+        <div onclick="openStoryModal('Mithila P.', 'Actor & Digital Creator', 'Nuvra Luxe Cooling Gel', 'Mumbai humidity used to wake me up mid-sleep. The cooling gel layer stays noticeably fresh all night long!')" class="group cursor-pointer glass-panel glass-panel-hover rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-gradient-to-br from-sky-100 via-cyan-50 to-white relative flex items-center justify-center p-4">
+            <div class="w-20 h-20 rounded-full bg-white border border-slate-900/10 shadow-sm flex items-center justify-center text-slate-900 font-display font-extrabold text-xl">MP</div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-white text-slate-900 border border-slate-900/10 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-coral group-hover:text-white transition-all">
+                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              </div>
+            </div>
+            <span class="absolute top-3 left-3 glass-pill text-[10px] font-bold text-slate-800 px-2.5 py-1 rounded-full">✓ Verified Creator</span>
+            <span class="absolute bottom-3 left-3 bg-sky-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">Luxe Cooling</span>
+          </div>
+          <div class="p-3.5 text-center bg-white/60">
+            <p class="font-display font-bold text-sm text-slate-900">Mithila P.</p>
+            <p class="text-[11px] text-slate-500">Actor &amp; Creator</p>
+          </div>
+        </div>
+
+        <div onclick="openStoryModal('Kalidas J.', 'Film Actor', 'Nuvra Hybrid Pocket-Spring', 'Zero motion transfer means when I get up at 5 AM for training, my partner never feels a ripple on her side.')" class="group cursor-pointer glass-panel glass-panel-hover rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-gradient-to-br from-emerald-100 via-teal-50 to-white relative flex items-center justify-center p-4">
+            <div class="w-20 h-20 rounded-full bg-white border border-slate-900/10 shadow-sm flex items-center justify-center text-slate-900 font-display font-extrabold text-xl">KJ</div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-white text-slate-900 border border-slate-900/10 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-coral group-hover:text-white transition-all">
+                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              </div>
+            </div>
+            <span class="absolute top-3 left-3 glass-pill text-[10px] font-bold text-slate-800 px-2.5 py-1 rounded-full">✓ Verified Creator</span>
+            <span class="absolute bottom-3 left-3 bg-tealTrust text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">Zero Motion</span>
+          </div>
+          <div class="p-3.5 text-center bg-white/60">
+            <p class="font-display font-bold text-sm text-slate-900">Kalidas J.</p>
+            <p class="text-[11px] text-slate-500">Film Actor</p>
+          </div>
+        </div>
+
+        <div onclick="openStoryModal('Anahait S.', 'Wellness & Lifestyle Host', 'Nuvra Original Orthopedic', 'Paired with the Hybrid Cooling Pillows, it feels like checking into a 5-star sanctuary every single night.')" class="col-span-2 sm:col-span-1 group cursor-pointer glass-panel glass-panel-hover rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-gradient-to-br from-amber-100 via-orange-50 to-white relative flex items-center justify-center p-4">
+            <div class="w-20 h-20 rounded-full bg-white border border-slate-900/10 shadow-sm flex items-center justify-center text-slate-900 font-display font-extrabold text-xl">AS</div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-white text-slate-900 border border-slate-900/10 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-coral group-hover:text-white transition-all">
+                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              </div>
+            </div>
+            <span class="absolute top-3 left-3 glass-pill text-[10px] font-bold text-slate-800 px-2.5 py-1 rounded-full">✓ Verified Creator</span>
+            <span class="absolute bottom-3 left-3 bg-slate-800 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">Original Ortho</span>
+          </div>
+          <div class="p-3.5 text-center bg-white/60">
+            <p class="font-display font-bold text-sm text-slate-900">Anahait S.</p>
+            <p class="text-[11px] text-slate-500">Wellness Creator</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 4-COLUMN FLAGSHIP MATTRESS GRID (DYNAMIC SIZE SELECTOR PRICING) -->
+    <section id="mattresses" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-coral">German Sleep Collection</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight mt-1">
+          Find the Perfect Mattress for You
+        </h2>
+        <p class="text-slate-600 text-xs sm:text-sm mt-2">
+          Toggle Single, Queen, or King sizes below to preview instant INR pricing &amp; 0% EMI plans.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="mattress-grid">
+        <!-- Populated dynamically via JS for interactive size switching -->
+      </div>
+    </section>
+
+    <!-- 6. DUAL LIGHT SPOTLIGHT CARDS (SLEEP COMBOS + SOLID TEAK BED) -->
+    <section id="combos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+
+        <!-- Left Spotlight: Complete Sleep Combo -->
+        <div class="glass-panel glass-panel-hover rounded-[32px] overflow-hidden flex flex-col justify-between">
+          <div class="h-56 bg-gradient-to-br from-orange-100/80 via-champagne to-white p-6 relative flex items-center justify-center border-b border-slate-900/5">
+            <span class="absolute top-4 left-4 bg-coral text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">Bundle &amp; Save 42%</span>
+            <svg viewBox="0 0 360 150" class="w-80 h-auto drop-shadow-md">
+              <rect x="40" y="75" width="280" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <rect x="40" y="96" width="280" height="25" rx="6" fill="#E2E8F0"/>
+              <rect x="65" y="42" width="105" height="36" rx="16" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.8"/>
+              <rect x="190" y="42" width="105" height="36" rx="16" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.8"/>
+              <path d="M40 78 Q180 65 320 78" stroke="#FF6B35" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-coral">All-in-One Upgrade</span>
+            <h3 class="font-display font-extrabold text-2xl text-slate-900 mt-1">Nuvra Hybrid Sleep Bundle</h3>
+            <p class="text-xs text-slate-600 mt-1 mb-5">Hybrid Pocket-Spring Mattress + Waterproof DryGuard™ Protector + Set of 2 Cooling Pillows.</p>
+
+            <div class="grid grid-cols-3 gap-2.5 mb-6 text-center">
+              <div class="glass-pill rounded-2xl p-3">
+                <span class="text-base block mb-1">🛏️</span>
+                <p class="text-[11px] font-bold text-slate-900">Hybrid Mattress</p>
+              </div>
+              <div class="glass-pill rounded-2xl p-3">
+                <span class="text-base block mb-1">🛡️</span>
+                <p class="text-[11px] font-bold text-slate-900">DryGuard Shield</p>
+              </div>
+              <div class="glass-pill rounded-2xl p-3">
+                <span class="text-base block mb-1">❄️</span>
+                <p class="text-[11px] font-bold text-slate-900">2 Gel Pillows</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-extrabold text-2xl text-slate-900">₹19,797</span>
+                  <span class="text-xs text-slate-400 line-through">₹34,194</span>
+                </div>
+                <span class="inline-block mt-1 bg-tealTrust/15 text-teal-900 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Save ₹14,397 Instantly</span>
+              </div>
+              <button onclick="addToCart('Nuvra Hybrid Sleep Bundle (Queen)', 19797, 34194, 'Mattress + Protector + 2 Pillows')" class="btn-coral-glow text-white font-display font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full cursor-pointer">
+                Add Bundle to Cart →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Spotlight: Grade-A Solid Teak Bed -->
+        <div class="glass-panel glass-panel-hover rounded-[32px] overflow-hidden flex flex-col justify-between">
+          <div class="h-56 bg-gradient-to-br from-amber-100/80 via-stone-50 to-white p-6 relative flex items-center justify-center border-b border-slate-900/5">
+            <span class="absolute top-4 left-4 glass-pill text-amber-900 text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">New Architectural Series</span>
+            <svg viewBox="0 0 360 150" class="w-80 h-auto drop-shadow-md">
+              <rect x="65" y="18" width="230" height="58" rx="6" fill="#B45309" stroke="#92400E" stroke-width="2"/>
+              <line x1="65" y1="38" x2="295" y2="38" stroke="#92400E" stroke-width="2"/>
+              <line x1="65" y1="56" x2="295" y2="56" stroke="#92400E" stroke-width="2"/>
+              <rect x="55" y="68" width="250" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <rect x="48" y="100" width="264" height="16" rx="4" fill="#D97706"/>
+              <rect x="58" y="116" width="14" height="24" rx="2" fill="#92400E"/>
+              <rect x="288" y="116" width="14" height="24" rx="2" fill="#92400E"/>
+            </svg>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-700">Zero-Creak Joinery</span>
+            <h3 class="font-display font-extrabold text-2xl text-slate-900 mt-1">Nuvra Solid Teak Bed</h3>
+            <p class="text-xs text-slate-600 mt-1 mb-5">Crafted from FSC-certified Grade-A Indian Teak with patented EasyLock™ steel-free joinery &amp; AeroFlex™ ortho slats.</p>
+
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <div class="glass-pill rounded-2xl p-3">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Special Launch Price</span>
+                <p class="font-display font-extrabold text-xl text-slate-900">₹48,990</p>
+              </div>
+              <div class="glass-pill rounded-2xl p-3">
+                <span class="text-[10px] uppercase font-bold text-slate-500">0% No-Cost EMI</span>
+                <p class="font-display font-extrabold text-xl text-coral">₹4,082/mo</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-slate-400 line-through">MRP ₹76,999</span>
+                <span class="ml-2 bg-tealTrust/15 text-teal-900 text-[11px] font-bold px-2.5 py-0.5 rounded-full">36% OFF</span>
+              </div>
+              <button onclick="addToCart('Nuvra Solid Teak Bed (Queen)', 48990, 76999, 'Grade-A Teak • Tool-Free Assembly')" class="btn-coral-glow text-white font-display font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full cursor-pointer">
+                Pre-Order Bed →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE 3-STEP SLEEP QUIZ CTA BANNER -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 reveal">
+      <div class="glass-light rounded-[32px] p-8 sm:p-11 text-center relative overflow-hidden">
+        <div class="relative z-10 max-w-xl mx-auto">
+          <span class="bg-white/85 border border-slate-900/10 text-slate-900 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">AI-Guided Comfort Match</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-3">
+            Not sure which mattress fits your spine best?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-700 mt-2 mb-6">
+            Answer 3 quick questions on sleeping posture, firmness &amp; room climate to unlock your personalized recommendation.
+          </p>
+          <button onclick="openQuizModal()" class="btn-coral-glow text-white font-display font-bold text-sm px-8 py-4 rounded-full cursor-pointer">
+            Launch 3-Step Sleep Quiz ✨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TABBED "COMPLETE SLEEP RANGE" GRID -->
+    <section id="accessories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-coral">Ergonomic Accessories</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-1">
+            Complete Sleep Range
+          </h2>
+        </div>
+
+        <!-- Daylight Glass Filter Pills -->
+        <div class="inline-flex flex-wrap items-center gap-1.5 glass-panel p-1.5 rounded-full self-start">
+          <button onclick="switchAccessoryTab('pillows', this)" class="acc-tab-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-coral text-white cursor-pointer transition-all">Pillows</button>
+          <button onclick="switchAccessoryTab('protectors', this)" class="acc-tab-btn px-4 py-2 rounded-full text-xs font-display font-bold text-slate-700 hover:text-slate-900 cursor-pointer transition-all">Protectors</button>
+          <button onclick="switchAccessoryTab('toppers', this)" class="acc-tab-btn px-4 py-2 rounded-full text-xs font-display font-bold text-slate-700 hover:text-slate-900 cursor-pointer transition-all">Toppers</button>
+          <button onclick="switchAccessoryTab('blankets', this)" class="acc-tab-btn px-4 py-2 rounded-full text-xs font-display font-bold text-slate-700 hover:text-slate-900 cursor-pointer transition-all">Weighted Blankets</button>
+        </div>
+      </div>
+
+      <div id="accessories-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 9. GLOBAL AWARDS & CERTIFICATIONS SHOWCASE -->
+    <section id="awards" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-coral">European Lab Tested</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 max-w-xl leading-tight mt-1">
+            “Exceptional. One of the Highest-Scoring Mattresses Tested.”
+          </h2>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 glass-panel p-1.5 rounded-full self-start">
+          <button onclick="filterAwards('2026', this)" class="award-year-btn px-4 py-1.5 rounded-full text-xs font-bold bg-coral text-white cursor-pointer transition-colors">2026</button>
+          <button onclick="filterAwards('2025', this)" class="award-year-btn px-4 py-1.5 rounded-full text-xs font-bold text-slate-700 hover:text-slate-900 cursor-pointer transition-colors">2025</button>
+          <button onclick="filterAwards('2024', this)" class="award-year-btn px-4 py-1.5 rounded-full text-xs font-bold text-slate-700 hover:text-slate-900 cursor-pointer transition-colors">2024</button>
+        </div>
+      </div>
+
+      <div id="awards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 10. INTERACTIVE 5-LAYER CROSS-SECTION & MOTION DROP TEST EXPLORER -->
+    <section id="technology" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-coral">Inside Nuvra Engineering</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-1">
+            Interactive 5-Layer Architecture &amp; Motion Explorer
+          </h2>
+        </div>
+
+        <!-- Motion Drop Test Toggle -->
+        <button id="motion-test-btn" onclick="toggleMotionTest()" class="glass-pill hover:bg-white border-coral/40 text-slate-900 font-display font-bold text-xs px-5 py-3 rounded-full flex items-center gap-2 self-start cursor-pointer transition-all">
+          <span id="motion-dot" class="w-2.5 h-2.5 rounded-full bg-tealTrust"></span>
+          <span id="motion-btn-label">Run Motion Drop Test Simulation</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center glass-panel rounded-[32px] p-6 sm:p-10">
+        <!-- Left 5-Layer Selector Stack (5 cols) -->
+        <div class="lg:col-span-5 space-y-2.5" id="layer-buttons">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Right Exploded Daylight Cross-Section + Live Spec Readout (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl bg-white/85 border border-slate-900/10 p-6 sm:p-8 relative overflow-hidden shadow-inner">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span id="layer-badge" class="bg-coral text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                Layer 01 • Airgocell® Cooling Layer
+              </span>
+              <span id="layer-temp-stat" class="glass-pill text-teal-900 text-xs font-bold px-3 py-1 rounded-full">
+                Airflow Index: 98/100
+              </span>
+            </div>
+
+            <!-- Interactive SVG 5-Layer Stack + Motion Drop Sphere -->
+            <div class="my-4 flex items-center justify-center">
+              <svg viewBox="0 0 500 225" class="w-full max-w-lg h-auto">
+                <!-- Motion Drop Weight Sphere (Left Side) -->
+                <g id="drop-sphere" class="transition-transform">
+                  <circle cx="115" cy="28" r="18" fill="#FF6B35" stroke="#0F172A" stroke-width="1.5"/>
+                  <text x="115" y="32" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800" font-family="Inter">80 KG</text>
+                </g>
+
+                <!-- Still Wine Glass (Right Side) -->
+                <g transform="translate(375, 16)">
+                  <path d="M5 0 L31 0 L28 20 C26 28 10 28 8 20 Z" fill="rgba(15,23,42,0.08)" stroke="#0F172A" stroke-width="1.5"/>
+                  <path d="M7 11 L29 11 L27 20 C25 27 11 27 9 20 Z" fill="#F43F5E"/>
+                  <line x1="18" y1="26" x2="18" y2="52" stroke="#0F172A" stroke-width="1.8"/>
+                  <ellipse cx="18" cy="54" rx="12" ry="2.5" fill="#0F172A"/>
+                </g>
+
+                <!-- Layer 1: Airgocell Cooling Top -->
+                <g id="svg-layer-0" onclick="selectLayer(0)" class="cursor-pointer transition-opacity">
+                  <rect x="45" y="72" width="410" height="22" rx="8" fill="#38BDF8" stroke="#0F172A" stroke-width="1.2"/>
+                  <text x="250" y="86" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="800" font-family="Inter">01 • AIRGOCELL® COOLING GEL LAYER</text>
+                </g>
+
+                <!-- Layer 2: Halo Memory Foam -->
+                <g id="svg-layer-1" onclick="selectLayer(1)" class="cursor-pointer transition-opacity">
+                  <rect x="45" y="99" width="410" height="22" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="250" y="113" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="800" font-family="Inter">02 • HALO VISCO-ELASTIC MEMORY FOAM</text>
+                </g>
+
+                <!-- Layer 3: Ortho-Support Core -->
+                <g id="svg-layer-2" onclick="selectLayer(2)" class="cursor-pointer transition-opacity">
+                  <rect x="45" y="126" width="410" height="22" rx="8" fill="#FF6B35" stroke="#9A3412" stroke-width="1.2"/>
+                  <text x="250" y="140" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800" font-family="Inter">03 • 7-ZONE ORTHO-SUPPORT SPINE CORE</text>
+                </g>
+
+                <!-- Layer 4: AeroFlex Pocket Springs -->
+                <g id="svg-layer-3" onclick="selectLayer(3)" class="cursor-pointer transition-opacity">
+                  <rect x="45" y="153" width="410" height="24" rx="8" fill="#1E293B" stroke="#0F172A" stroke-width="1.2"/>
+                  <text x="250" y="168" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800" font-family="Inter">04 • AEROFLEX™ MICRO POCKET SPRINGS</text>
+                </g>
+
+                <!-- Layer 5: Anti-Slip Base -->
+                <g id="svg-layer-4" onclick="selectLayer(4)" class="cursor-pointer transition-opacity">
+                  <rect x="45" y="182" width="410" height="20" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+                  <text x="250" y="195" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700" font-family="Inter">05 • BREATHABLE ANTI-SLIP GRIP BASE</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="glass-light rounded-2xl p-4 mt-2">
+              <h4 id="layer-title" class="font-display font-bold text-base text-slate-900">Airgocell® Open-Cell Cooling Layer</h4>
+              <p id="layer-desc" class="text-xs text-slate-700 mt-1 leading-relaxed">
+                Point-elastic open-cell structure channels excess body heat away 3x faster while cradling shoulders and hips without sinking.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FILTERABLE VERIFIED CUSTOMER REVIEWS & SUPPORT CONCIERGE STRIP -->
+    <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-coral">4.9★ Across 14,200+ Reviews</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-1">
+            Verified Indian Sleepers
+          </h2>
+        </div>
+
+        <!-- Review Tag Filter Pills -->
+        <div class="inline-flex flex-wrap items-center gap-1.5 glass-panel p-1.5 rounded-full self-start">
+          <button onclick="filterReviews('all', this)" class="rev-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-coral text-white cursor-pointer">All Reviews</button>
+          <button onclick="filterReviews('Back Pain Relief', this)" class="rev-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-700 hover:text-slate-900 cursor-pointer">Back Pain Relief</button>
+          <button onclick="filterReviews('Hot Sleeper', this)" class="rev-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-700 hover:text-slate-900 cursor-pointer">Hot Sleeper</button>
+          <button onclick="filterReviews('Zero Partner Disturbance', this)" class="rev-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-700 hover:text-slate-900 cursor-pointer">Zero Partner Disturbance</button>
+        </div>
+      </div>
+
+      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Light Frosted WhatsApp & Sleep Expert Concierge Bar -->
+      <div class="glass-light rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-tealTrust">Live Sleep Concierge • Coimbatore &amp; Pan-India</span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">Need Help Choosing Your Firmness or Size?</h3>
+          <p class="text-xs text-slate-700 mt-1">Speak directly with our certified sleep ergonomics specialists (09:00 – 21:00 IST).</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="showToast('WhatsApp Sleep Concierge connected! Average reply < 90 seconds.')" class="bg-tealTrust hover:bg-teal-700 text-white font-display font-extrabold text-xs px-5 py-3.5 rounded-full transition-colors cursor-pointer">
+            💬 Chat on WhatsApp
+          </button>
+          <a href="tel:+914226582110" class="glass-pill hover:bg-white text-slate-900 font-display font-bold text-xs px-5 py-3.5 rounded-full transition-colors">
+            📞 +91 422 658 2110
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 12. STRUCTURED LIGHT-ACCENTED FOOTER -->
+  <footer class="relative z-10 bg-white/85 backdrop-blur-xl border-t border-slate-900/10 pt-14 pb-10 mt-8 text-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-900/10 text-xs">
+        <!-- Col 1: Brand & Newsletter -->
+        <div>
+          <span class="font-display font-extrabold text-2xl tracking-tight text-slate-900">Nuvra<span class="text-coral">.</span></span>
+          <p class="text-slate-600 mt-3 mb-4 leading-relaxed">
+            Engineered in Frankfurt, crafted in India. Unlock ₹2,500 extra off + priority sleep tips in your inbox.
+          </p>
+          <form onsubmit="handleSubscribe(event)" class="flex gap-2">
+            <input type="email" required placeholder="Enter your email" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-slate-900/15 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-coral">
+            <button type="submit" class="bg-coral hover:bg-coralHover text-white font-display font-bold px-4 py-2.5 rounded-xl cursor-pointer">Join</button>
+          </form>
+        </div>
+
+        <!-- Col 2: Shop -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-slate-900 mb-3.5">Shop Sleep Tech</h4>
+          <ul class="space-y-2.5 text-slate-600">
+            <li><a href="#mattresses" class="hover:text-coral transition-colors">Nuvra Original Orthopedic</a></li>
+            <li><a href="#mattresses" class="hover:text-coral transition-colors">Nuvra Hybrid Pocket-Spring</a></li>
+            <li><a href="#mattresses" class="hover:text-coral transition-colors">Nuvra Luxe Cooling Gel</a></li>
+            <li><a href="#mattresses" class="hover:text-coral transition-colors">Nuvra Wave Ortho-Plus</a></li>
+            <li><a href="#combos" class="hover:text-coral transition-colors">Solid Teak Beds &amp; Bundles</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Trial & Warranty -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-slate-900 mb-3.5">Customer Care</h4>
+          <ul class="space-y-2.5 text-slate-600">
+            <li><button onclick="openQuizModal()" class="hover:text-coral transition-colors cursor-pointer">3-Step Mattress Finder Quiz</button></li>
+            <li><a href="#technology" class="hover:text-coral transition-colors">100-Night Risk-Free Home Trial</a></li>
+            <li><a href="#awards" class="hover:text-coral transition-colors">10-Year Sag-Free Warranty</a></li>
+            <li><a href="#reviews" class="hover:text-coral transition-colors">Track Doorstep Delivery</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: India & Coimbatore Support Hub -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-slate-900 mb-3.5">India Experience &amp; Support</h4>
+          <p class="text-slate-600 leading-relaxed">
+            Nuvra Sleep India Pvt. Ltd.<br/>
+            Avinashi Road, Peelamedu,<br/>
+            Coimbatore, Tamil Nadu 641004
+          </p>
+          <p class="text-slate-900 font-semibold mt-2">support@nuvra-sleep.in</p>
+          <p class="text-slate-500 mt-0.5">R&amp;D Lab: Frankfurt am Main, Germany</p>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Payment / EMI Pills -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div class="flex flex-wrap items-center gap-4">
+          <span>© 2026 Nuvra Sleep</span>
+          <a href="#" class="hover:text-slate-900">Privacy Policy</a>
+          <a href="#" class="hover:text-slate-900">Terms of Trial</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] mr-1">0% EMI &amp; Secure Checkout:</span>
+          <span class="glass-pill text-slate-900 font-bold text-[10px] px-2.5 py-1 rounded">UPI</span>
+          <span class="glass-pill text-slate-900 font-bold text-[10px] px-2.5 py-1 rounded">VISA</span>
+          <span class="glass-pill text-slate-900 font-bold text-[10px] px-2.5 py-1 rounded">Mastercard</span>
+          <span class="glass-pill text-slate-900 font-bold text-[10px] px-2.5 py-1 rounded">RuPay</span>
+          <span class="bg-tealTrust/15 text-teal-900 font-bold text-[10px] px-2.5 py-1 rounded">No-Cost EMI</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OUT DAYLIGHT FROSTED SHOPPING CART DRAWER -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white/92 backdrop-blur-2xl border-l border-slate-900/10 shadow-2xl z-50 translate-x-full transition-transform duration-300 flex flex-col justify-between text-slate-900">
+    <div>
+      <div class="px-6 py-4 border-b border-slate-900/10 flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg text-slate-900">Your Sleep Cart (<span id="cart-count-header">1</span>)</h3>
+        <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full glass-pill text-slate-900 hover:bg-coral hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <!-- Free Gift Gamified Progress Bar -->
+      <div class="bg-tealTrust/10 px-6 py-3 border-b border-tealTrust/20">
+        <p id="cart-gift-text" class="text-xs font-bold text-teal-900 mb-1.5">
+          🎉 Free Express Delivery + 2 Cooling Pillows Unlocked!
+        </p>
+        <div class="w-full h-1.5 bg-slate-900/10 rounded-full overflow-hidden">
+          <div id="cart-gift-bar" class="h-full bg-tealTrust rounded-full transition-all duration-300" style="width: 100%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Drawer Footer with FIRST50 Coupon Toggle -->
+    <div class="border-t border-slate-900/10 p-6 bg-white/85">
+      <div class="flex items-center justify-between mb-3">
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer">
+          <input id="coupon-checkbox" type="checkbox" onchange="renderCart()" class="accent-coral w-4 h-4 rounded">
+          <span>Apply Prepaid Code <strong class="text-coral">FIRST50</strong> (-₹2,500)</span>
+        </label>
+      </div>
+      <div class="flex items-center justify-between text-xs text-teal-800 font-bold mb-1">
+        <span>Total Instant Savings</span>
+        <span id="cart-savings">₹13,500</span>
+      </div>
+      <div class="flex items-center justify-between font-display font-extrabold text-lg text-slate-900 mb-4">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">₹10,999</span>
+      </div>
+      <button onclick="showToast('Redirecting to Secure Razorpay / UPI 0% EMI Checkout!')" class="w-full btn-coral-glow text-white font-display font-bold text-sm py-4 rounded-full cursor-pointer">
+        Proceed to Secure Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- INTERACTIVE 3-STEP SLEEP QUIZ MODAL -->
+  <div id="quiz-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white/95 backdrop-blur-2xl border border-slate-900/10 shadow-2xl rounded-3xl max-w-lg w-full p-6 sm:p-8 relative text-slate-900">
+      <button onclick="closeQuizModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full glass-pill text-slate-900 hover:bg-coral hover:text-white font-bold cursor-pointer">✕</button>
+      <span class="text-[11px] font-extrabold uppercase tracking-wider text-coral">3-Step Sleep Ergonomics Finder</span>
+      <div id="quiz-body" class="mt-3"></div>
+    </div>
+  </div>
+
+  <!-- CELEBRITY STORY MODAL -->
+  <div id="story-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white/95 backdrop-blur-2xl border border-slate-900/10 shadow-2xl rounded-3xl max-w-md w-full p-6 sm:p-7 relative text-slate-900">
+      <button onclick="closeStoryModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full glass-pill text-slate-900 font-bold cursor-pointer">✕</button>
+      <span class="bg-coral/15 text-coral text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">Verified Creator Sleep Diary</span>
+      <h3 id="story-name" class="font-display font-extrabold text-xl text-slate-900 mt-3"></h3>
+      <p id="story-role" class="text-xs text-slate-500 mb-3"></p>
+      <div class="glass-light rounded-2xl p-4 text-sm text-slate-800 italic leading-relaxed mb-5" id="story-quote"></div>
+      <button id="story-cta" class="w-full btn-coral-glow text-white font-display font-bold text-xs py-3.5 rounded-full cursor-pointer">
+        Add Creator’s Pick to Cart →
+      </button>
+    </div>
+  </div>
+
+  <!-- NON-BLOCKING LIGHT FROSTED TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 glass-header text-slate-900 text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+    Notification
+  </div>
+
+  <script>
+    // 1. LIVE HERO COUNTDOWN TIMER (INDIVIDUAL GLASS TILES)
+    let totalSeconds = (5 * 86400) + (21 * 3600) + (26 * 60) + 42;
+    setInterval(() => {
+      if (totalSeconds > 0) totalSeconds--;
+      document.getElementById('cd-days').textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(totalSeconds % 60).padStart(2, '0');
+    }, 1000);
+
+    // 2. SCROLL REVEAL OBSERVER
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. TOAST & CLIPBOARD
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0');
+        toast.classList.remove('opacity-100');
+      }, 3000);
+    }
+
+    function copyCoupon(code) {
+      const temp = document.createElement('textarea');
+      temp.value = code;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(`Code "${code}" copied! Toggle it inside your cart for ₹2,500 extra off.`);
+    }
+
+    function toggleSearch() {
+      const bar = document.getElementById('search-bar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) document.getElementById('search-input').focus();
+    }
+
+    function handleSearch(e) {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll('.mattress-card').forEach(c => {
+        c.style.display = c.dataset.name.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // 4. 4-COLUMN FLAGSHIP MATTRESS GRID WITH DYNAMIC SIZE PRICING
+    const mattresses = [
+      {
+        id: 'orig',
+        name: 'Nuvra Original Orthopedic',
+        badge: 'Ortho Value',
+        rating: '4.7 (157K)',
+        accent: '#38BDF8',
+        bullets: ['Medium-firm HALO® spine alignment', 'Zero-sag HRX high-density base', 'Breathable washable top cover'],
+        sizes: {
+          Single: { price: 6599, mrp: 14499, dim: '72×36×6 in' },
+          Queen:  { price: 11499, mrp: 23999, dim: '78×60×6 in' },
+          King:   { price: 13999, mrp: 28999, dim: '78×72×6 in' }
+        },
+        selectedSize: 'Queen'
+      },
+      {
+        id: 'hyb',
+        name: 'Nuvra Hybrid Pocket-Spring',
+        badge: '★ #1 Bestseller',
+        rating: '4.8 (227.5K)',
+        accent: '#FF6B35',
+        featured: true,
+        bullets: ['Airgocell® foam + AeroFlex™ springs', 'Zero partner motion transfer', 'Balanced shoulder & lumbar relief'],
+        sizes: {
+          Single: { price: 7999, mrp: 17999, dim: '72×36×8 in' },
+          Queen:  { price: 10999, mrp: 24499, dim: '78×60×8 in' },
+          King:   { price: 13499, mrp: 29999, dim: '78×72×8 in' }
+        },
+        selectedSize: 'Queen'
+      },
+      {
+        id: 'luxe',
+        name: 'Nuvra Luxe Cooling Gel',
+        badge: '4°C Cooler Tech',
+        rating: '4.9 (18.4K)',
+        accent: '#34D399',
+        bullets: ['Graphite-infused cooling gel layer', '7-zone pressure-mapping contour', 'Plush hotel-grade top quilting'],
+        sizes: {
+          Single: { price: 10990, mrp: 19999, dim: '72×36×8 in' },
+          Queen:  { price: 15990, mrp: 28999, dim: '78×60×8 in' },
+          King:   { price: 18990, mrp: 34499, dim: '78×72×8 in' }
+        },
+        selectedSize: 'Queen'
+      },
+      {
+        id: 'wave',
+        name: 'Nuvra Wave Ortho-Plus',
+        badge: 'Pro Spine Care',
+        rating: '4.9 (9.2K)',
+        accent: '#818CF8',
+        bullets: ['Ergonomic wave-cut lumbar zones', 'Doctor-recommended posture support', '10-year sag-free German guarantee'],
+        sizes: {
+          Single: { price: 9499, mrp: 18999, dim: '72×36×8 in' },
+          Queen:  { price: 13999, mrp: 27999, dim: '78×60×8 in' },
+          King:   { price: 16999, mrp: 33999, dim: '78×72×8 in' }
+        },
+        selectedSize: 'Queen'
+      }
+    ];
+
+    function changeMattressSize(idx, size) {
+      mattresses[idx].selectedSize = size;
+      renderMattresses();
+    }
+
+    function renderMattresses() {
+      const grid = document.getElementById('mattress-grid');
+      grid.innerHTML = mattresses.map((m, idx) => {
+        const s = m.sizes[m.selectedSize];
+        const disc = Math.round(((s.mrp - s.price) / s.mrp) * 100);
+        const emi = Math.round(s.price / 12);
+        return `
+          <div class="mattress-card glass-panel glass-panel-hover rounded-[28px] overflow-hidden flex flex-col justify-between ${m.featured ? 'ring-2 ring-coral/60' : ''}" data-name="${m.name}">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-white via-champagne/60 to-sky-50/60 p-4 relative flex items-center justify-center border-b border-slate-900/5">
+                <span class="absolute top-3 left-3 ${m.featured ? 'bg-coral text-white' : 'glass-pill text-slate-900'} text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">${m.badge}</span>
+                <svg viewBox="0 0 240 110" class="w-44 h-auto drop-shadow-md">
+                  <polygon points="20,60 120,88 220,60 120,32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                  <polygon points="20,60 120,88 120,96 20,68" fill="${m.accent}"/>
+                  <polygon points="20,68 120,96 120,105 20,77" fill="#334155"/>
+                  <polygon points="120,88 220,60 220,77 120,105" fill="#1E293B"/>
+                </svg>
+              </div>
+
+              <div class="p-5">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+                  <span><span class="text-amber-500">★</span> ${m.rating}</span>
+                  <span class="text-[10px] text-slate-500">${s.dim}</span>
+                </div>
+                <h3 class="font-display font-extrabold text-lg text-slate-900 mb-3">${m.name}</h3>
+
+                <!-- Interactive Size Selector Pills -->
+                <div class="grid grid-cols-3 gap-1.5 bg-slate-900/5 p-1 rounded-xl border border-slate-900/10 mb-4">
+                  ${['Single', 'Queen', 'King'].map(sz => `
+                    <button onclick="changeMattressSize(${idx}, '${sz}')" class="py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${m.selectedSize === sz ? 'bg-coral text-white shadow-2xs' : 'text-slate-700 hover:text-slate-900'}">
+                      ${sz}
+                    </button>
+                  `).join('')}
+                </div>
+
+                <ul class="space-y-1.5 text-xs text-slate-600 mb-4">
+                  ${m.bullets.map(b => `<li class="flex items-start gap-2"><span class="text-coral font-bold">✓</span><span>${b}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-slate-900/10 flex items-end justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 text-[11px]">
+                  <span class="text-slate-400 line-through">₹${s.mrp.toLocaleString('en-IN')}</span>
+                  <span class="bg-tealTrust/15 text-teal-900 font-extrabold px-1.5 py-0.5 rounded">${disc}% OFF</span>
+                </div>
+                <p class="font-display font-extrabold text-xl text-slate-900 mt-0.5">₹${s.price.toLocaleString('en-IN')}</p>
+                <p class="text-[10px] text-slate-500">EMI ₹${emi.toLocaleString('en-IN')}/mo</p>
+              </div>
+              <button onclick="addToCart('${m.name}', ${s.price}, ${s.mrp}, '${m.selectedSize} (${s.dim})')" class="btn-coral-glow text-white font-display font-bold text-xs px-4 py-2.5 rounded-full cursor-pointer">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    renderMattresses();
+
+    // 5. TABBED COMPLETE SLEEP RANGE
+    const accessoryData = {
+      pillows: [
+        { name: 'Nuvra Hybrid Cooling Pillow', tag: 'Adjustable 3-Layer', rating: '4.8 ★ (64K)', desc: 'Honeycomb cooling shell + HALO memory foam + Airgocell® micro-cubes.', price: 1999, mrp: 3998 },
+        { name: 'Nuvra Cervical Ortho Pillow', tag: 'Neck Pain Relief', rating: '4.7 ★ (134K)', desc: 'Contoured dual-height ergonomic wave designed for side & back sleepers.', price: 1399, mrp: 2977 },
+        { name: 'Nuvra Cloud Microfiber Set (2)', tag: '5-Star Plush', rating: '4.8 ★ (41K)', desc: 'Hypoallergenic breathable down-alternative loft with satin piping.', price: 1699, mrp: 3499 }
+      ],
+      protectors: [
+        { name: 'DryGuard™ Waterproof Protector', tag: '100% Spill-Proof', rating: '4.9 ★ (98K)', desc: 'Noiseless TPU membrane shields against spills, sweat & dust mites.', price: 1499, mrp: 2998 },
+        { name: 'Bamboo Cooling Fitted Protector', tag: 'Organic Bamboo', rating: '4.8 ★ (22K)', desc: 'Silky temperature-regulating bamboo terry surface with deep elastic skirt.', price: 1899, mrp: 3599 },
+        { name: 'Zippered 360° Mattress Encasement', tag: 'Allergy Shield', rating: '4.7 ★ (14K)', desc: 'Full 6-sided protection for long-term mattress hygiene and durability.', price: 2299, mrp: 4299 }
+      ],
+      toppers: [
+        { name: 'Nuvra Flip Dual-Comfort Topper', tag: 'Soft / Firm Flip', rating: '4.8 ★ (19K)', desc: 'Upgrade any firm bed instantly with 2 inches of German Airgocell® foam.', price: 4499, mrp: 8999 },
+        { name: 'Graphite Cooling Gel Topper', tag: 'Summer Special', rating: '4.9 ★ (11K)', desc: 'Infused cooling beads reduce surface heat buildup on older mattresses.', price: 5499, mrp: 10999 },
+        { name: '7-Zone Ortho Egg-Crate Topper', tag: 'Pressure Relief', rating: '4.7 ★ (8.5K)', desc: 'Convoluted airflow channels improve circulation and shoulder cushioning.', price: 3999, mrp: 7999 }
+      ],
+      blankets: [
+        { name: 'Nuvra Calm Weighted Blanket (7 kg)', tag: 'Deep Pressure Touch', rating: '4.9 ★ (15K)', desc: 'Micro-glass bead quilting reduces nighttime cortisol for faster REM onset.', price: 4999, mrp: 9999 },
+        { name: 'All-Season Bamboo Comforter', tag: 'Breathable Weave', rating: '4.8 ★ (27K)', desc: 'Lightweight hypoallergenic fill engineered for AC and non-AC rooms.', price: 2799, mrp: 5499 },
+        { name: 'Cooling Eucalyptus Duvet', tag: 'Silky Tencel™', rating: '4.8 ★ (9K)', desc: 'Moisture-wicking botanical fibers stay crisp and dry through humid nights.', price: 3499, mrp: 6999 }
+      ]
+    };
+
+    function switchAccessoryTab(key, btn) {
+      if (btn) {
+        document.querySelectorAll('.acc-tab-btn').forEach(b => {
+          b.classList.remove('bg-coral', 'text-white');
+          b.classList.add('text-slate-700');
+        });
+        btn.classList.add('bg-coral', 'text-white');
+        btn.classList.remove('text-slate-700');
+      }
+      const grid = document.getElementById('accessories-grid');
+      grid.innerHTML = accessoryData[key].map(item => `
+        <div class="glass-panel glass-panel-hover rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="glass-pill text-coral text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">${item.tag}</span>
+              <span class="text-xs font-bold text-amber-600">${item.rating}</span>
+            </div>
+            <h3 class="font-display font-extrabold text-lg text-slate-900 mb-2">${item.name}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-6">${item.desc}</p>
+          </div>
+          <div class="pt-4 border-t border-slate-900/10 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-400 line-through">₹${item.mrp.toLocaleString('en-IN')}</span>
+              <p class="font-display font-extrabold text-xl text-slate-900">₹${item.price.toLocaleString('en-IN')}</p>
+            </div>
+            <button onclick="addToCart('${item.name}', ${item.price}, ${item.mrp}, 'Standard')" class="btn-coral-glow text-white font-display font-bold text-xs px-4 py-2.5 rounded-full cursor-pointer">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    switchAccessoryTab('pillows');
+
+    // 6. GLOBAL AWARDS BY YEAR
+    const awardsByYear = {
+      '2026': [
+        { code: 'ADG #1', label: 'Service Excellence 2026 Germany' },
+        { code: 'Which?', label: 'Best Buy Mattress 2026 UK' },
+        { code: 'GQ', label: 'GQ Sleep Awards Winner 2026' },
+        { code: '5★', label: 'Cinco Estrelas 2026 Portugal' },
+        { code: 'T3', label: 'Platinum Sleep Tech 2026' },
+        { code: 'OEKO', label: 'Standard 100 Certified Safe' }
+      ],
+      '2025': [
+        { code: 'Which?', label: 'Consumer Association 2025 UK' },
+        { code: 'DECO', label: 'Proteste Best in Test 2025' },
+        { code: '★', label: 'Qualitätstest.at 2025 Germany' },
+        { code: 'GLAMOUR', label: 'Power List 2025 UK' },
+        { code: 'IDEAL', label: 'Ideal Home Hybrid Winner 2025' },
+        { code: 'N°1', label: 'Escolha Consumidor 2025' }
+      ],
+      '2024': [
+        { code: 'STIFTUNG', label: 'Stiftung Warentest Top Rated' },
+        { code: 'GQ', label: 'GQ Recommends 2024' },
+        { code: 'ALTRO', label: 'Altroconsumo Best Buy 2024' },
+        { code: 'ELLE', label: 'Elle Decor Comfort Award 2024' },
+        { code: 'OCU', label: 'OCU Compra Maestra 2024' },
+        { code: 'GOOD', label: 'Good Housekeeping Approved' }
+      ]
+    };
+
+    function filterAwards(yr, btn) {
+      if (btn) {
+        document.querySelectorAll('.award-year-btn').forEach(b => {
+          b.classList.remove('bg-coral', 'text-white');
+          b.classList.add('text-slate-700');
+        });
+        btn.classList.add('bg-coral', 'text-white');
+        btn.classList.remove('text-slate-700');
+      }
+      document.getElementById('awards-grid').innerHTML = awardsByYear[yr].map(a => `
+        <div class="glass-panel glass-panel-hover rounded-2xl p-5 text-center flex flex-col items-center justify-center">
+          <div class="w-13 h-13 px-3 py-2 rounded-full glass-pill font-display font-extrabold text-xs text-amber-800 mb-3">
+            ${a.code}
+          </div>
+          <p class="text-xs font-bold text-slate-800 leading-snug">${a.label}</p>
+        </div>
+      `).join('');
+    }
+    filterAwards('2026');
+
+    // 7. INTERACTIVE 5-LAYER CROSS-SECTION & MOTION DROP TEST
+    const layersData = [
+      {
+        num: '01',
+        name: 'Airgocell® Cooling Layer',
+        stat: 'Airflow Index: 98/100',
+        desc: 'Point-elastic open-cell structure channels excess body heat away 3x faster while cradling shoulders and hips without sinking.'
+      },
+      {
+        num: '02',
+        name: 'Halo Memory Foam',
+        stat: 'Pressure Relief: +44%',
+        desc: 'Adaptive German visco-elastic layer distributes body weight evenly across contact points for zero morning numbness.'
+      },
+      {
+        num: '03',
+        name: 'Ortho-Support Core',
+        stat: '7-Zone Spine Alignment',
+        desc: 'Precision-contoured lumbar support channels maintain the spine’s natural neutral S-curve across all sleep postures.'
+      },
+      {
+        num: '04',
+        name: 'Pocket Springs (AeroFlex™)',
+        stat: 'Motion Isolation: 99.4%',
+        desc: 'Individually wrapped tempered coils absorb movement vertically so your partner sleeps completely undisturbed.'
+      },
+      {
+        num: '05',
+        name: 'Anti-Slip Grip Base',
+        stat: 'Zero-Shift Foundation',
+        desc: 'High-friction breathable bottom weave locks the mattress securely onto slatted beds, box frames, or floor platforms.'
+      }
+    ];
+
+    let activeLayerIdx = 0;
+    function selectLayer(idx) {
+      activeLayerIdx = idx;
+      const l = layersData[idx];
+      document.getElementById('layer-badge').textContent = `Layer ${l.num} • ${l.name}`;
+      document.getElementById('layer-temp-stat').textContent = l.stat;
+      document.getElementById('layer-title').textContent = l.name;
+      document.getElementById('layer-desc').textContent = l.desc;
+
+      document.getElementById('layer-buttons').innerHTML = layersData.map((item, i) => `
+        <button onclick="selectLayer(${i})" class="w-full text-left p-4 rounded-2xl transition-all cursor-pointer flex items-center justify-between ${i === idx ? 'bg-coral text-white shadow-md shadow-coral/25' : 'glass-pill text-slate-800 hover:bg-white'}">
+          <div class="flex items-center gap-3">
+            <span class="font-display font-extrabold text-xs px-2 py-0.5 rounded ${i === idx ? 'bg-white/25 text-white' : 'bg-coral/15 text-coral'}">${item.num}</span>
+            <span class="font-display font-bold text-sm">${item.name}</span>
+          </div>
+          <span class="text-xs opacity-80">→</span>
+        </button>
+      `).join('');
+
+      for (let i = 0; i < 5; i++) {
+        const el = document.getElementById(`svg-layer-${i}`);
+        if (el) el.style.opacity = (i === idx) ? '1' : '0.45';
+      }
+    }
+    selectLayer(0);
+
+    let motionRunning = false;
+    function toggleMotionTest() {
+      motionRunning = !motionRunning;
+      const sphere = document.getElementById('drop-sphere');
+      const label = document.getElementById('motion-btn-label');
+      const dot = document.getElementById('motion-dot');
+      if (motionRunning) {
+        sphere.classList.add('drop-active');
+        label.textContent = 'Stop Motion Drop Test (Wine Glass Still!)';
+        dot.classList.replace('bg-tealTrust', 'bg-coral');
+        showToast('80 kg Drop Test active: Notice zero ripple on the right-side wine glass!');
+      } else {
+        sphere.classList.remove('drop-active');
+        label.textContent = 'Run Motion Drop Test Simulation';
+        dot.classList.replace('bg-coral', 'bg-tealTrust');
+      }
+    }
+
+    // 8. FILTERABLE CUSTOMER REVIEWS
+    const reviewsList = [
+      { tag: 'Back Pain Relief', metric: '4.8X Better Lumbar Support', text: '“My lower-back stiffness vanished in the first week on the Nuvra Original Ortho. Worth every rupee.”', author: 'RADHIKA K. • Bengaluru' },
+      { tag: 'Hot Sleeper', metric: '4°C Cooler Night Surface', text: '“Living in Chennai without running AC all night used to be tough. The Luxe Cooling Gel top stays genuinely cool.”', author: 'SIDDHARTH V. • Chennai' },
+      { tag: 'Zero Partner Disturbance', metric: '99% Motion Isolation', text: '“My husband wakes up at 5:30 AM daily and I don’t feel a single movement on the Hybrid Pocket-Spring.”', author: 'ANANYA R. • Coimbatore' }
+    ];
+
+    function filterReviews(tag, btn) {
+      if (btn) {
+        document.querySelectorAll('.rev-filter-btn').forEach(b => {
+          b.classList.remove('bg-coral', 'text-white');
+          b.classList.add('text-slate-700');
+        });
+        btn.classList.add('bg-coral', 'text-white');
+        btn.classList.remove('text-slate-700');
+      }
+      const filtered = tag === 'all' ? reviewsList : reviewsList.filter(r => r.tag === tag);
+      document.getElementById('reviews-grid').innerHTML = filtered.map(r => `
+        <div class="glass-panel glass-panel-hover rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-coral/15 text-coral text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">${r.tag}</span>
+              <span class="text-amber-500 text-xs">★★★★★</span>
+            </div>
+            <p class="font-display font-bold text-xs text-teal-800 mb-2">${r.metric}</p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${r.text}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-900/10 text-[11px] font-bold text-slate-800">
+            ✔ ${r.author}
+          </div>
+        </div>
+      `).join('');
+    }
+    filterReviews('all');
+
+    // 9. SLIDE-OUT FROSTED GLASS CART STATE
+    let cart = [
+      { id: 1, name: 'Nuvra Hybrid Pocket-Spring', price: 10999, mrp: 24499, variant: 'Queen (78×60×8 in)', qty: 1 }
+    ];
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        setTimeout(() => {
+          overlay.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+        }, 10);
+      } else {
+        overlay.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }
+    }
+
+    function addToCart(name, price, mrp, variant) {
+      const existing = cart.find(i => i.name === name && i.variant === variant);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: Date.now(), name, price, mrp, variant, qty: 1 });
+      renderCart();
+      toggleCart(true);
+      showToast(`Added "${name}" to your Sleep Cart`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      const rawSub = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+      const totalMrp = cart.reduce((acc, i) => acc + (i.mrp * i.qty), 0);
+      const couponApplied = document.getElementById('coupon-checkbox')?.checked && rawSub > 5000;
+      const couponDisc = couponApplied ? 2500 : 0;
+      const finalSub = Math.max(0, rawSub - couponDisc);
+      const savings = (totalMrp - rawSub) + couponDisc;
+
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-count-header').textContent = totalItems;
+      document.getElementById('cart-subtotal').textContent = `₹${finalSub.toLocaleString('en-IN')}`;
+      document.getElementById('cart-savings').textContent = `₹${savings.toLocaleString('en-IN')}`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <p class="font-display font-bold text-slate-900 text-base mb-2">Your sleep cart is empty</p>
+            <p class="text-xs text-slate-500 mb-5">Take our 3-step quiz to find your ideal mattress.</p>
+            <button onclick="toggleCart(false); openQuizModal();" class="btn-coral-glow text-white text-xs font-bold px-5 py-3 rounded-full cursor-pointer">Launch Sleep Quiz</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="glass-panel rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <h4 class="font-display font-bold text-sm text-slate-900">${item.name}</h4>
+            <p class="text-[11px] text-slate-500">${item.variant}</p>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="font-display font-extrabold text-sm text-slate-900">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+              <span class="text-[11px] text-slate-400 line-through">₹${(item.mrp * item.qty).toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 glass-pill rounded-full px-2.5 py-1">
+            <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 text-xs font-bold text-slate-800 hover:text-coral cursor-pointer">−</button>
+            <span class="text-xs font-bold text-slate-900 w-4 text-center">${item.qty}</span>
+            <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 text-xs font-bold text-slate-800 hover:text-coral cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderCart();
+
+    // 10. INTERACTIVE 3-STEP SLEEP QUIZ MODAL
+    let quizStep = 0;
+    let quizAnswers = [];
+    const quizQuestions = [
+      { q: 'Step 1 of 3 • Primary Sleeping Position?', opts: ['Side Sleeper (Need shoulder cushioning)', 'Back Sleeper (Need crisp lumbar support)', 'Combination / Toss & Turn'] },
+      { q: 'Step 2 of 3 • Preferred Firmness Feel?', opts: ['Medium-Soft Plush Contour', 'Balanced Medium-Firm (Most Popular)', 'Extra-Firm Orthopedic Support'] },
+      { q: 'Step 3 of 3 • Temperature & Partner Needs?', opts: ['I sleep hot / Humid climate', 'Share bed (Need zero motion transfer)', 'Standard comfort'] }
+    ];
+
+    function openQuizModal() {
+      quizStep = 0;
+      quizAnswers = [];
+      renderQuiz();
+      const m = document.getElementById('quiz-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeQuizModal() {
+      const m = document.getElementById('quiz-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function pickQuiz(ans) {
+      quizAnswers.push(ans);
+      quizStep++;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const body = document.getElementById('quiz-body');
+      if (quizStep < quizQuestions.length) {
+        const cur = quizQuestions[quizStep];
+        body.innerHTML = `
+          <h3 class="font-display font-extrabold text-xl text-slate-900 mb-5">${cur.q}</h3>
+          <div class="space-y-2.5">
+            ${cur.opts.map(o => `
+              <button onclick="pickQuiz('${o}')" class="w-full text-left p-4 rounded-2xl glass-pill hover:bg-coral hover:text-white hover:border-coral text-sm font-semibold text-slate-900 transition-all cursor-pointer">
+                ${o}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        const hot = (quizAnswers[2] || '').includes('hot');
+        const rec = hot
+          ? { name: 'Nuvra Luxe Cooling Gel Mattress', price: 15990, mrp: 28999 }
+          : { name: 'Nuvra Hybrid Pocket-Spring', price: 10999, mrp: 24499 };
+        body.innerHTML = `
+          <span class="bg-tealTrust/15 text-teal-900 text-xs font-extrabold px-3 py-1 rounded-full">98% Ergonomic Match</span>
+          <h3 class="font-display font-extrabold text-2xl text-slate-900 mt-3">${rec.name}</h3>
+          <p class="text-xs text-slate-600 mt-2 mb-5 leading-relaxed">
+            Matched to your profile: <strong>${quizAnswers.join(' • ')}</strong>. Includes 100-night home trial.
+          </p>
+          <div class="glass-light rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-500 line-through">MRP ₹${rec.mrp.toLocaleString('en-IN')}</span>
+              <p class="font-display font-extrabold text-2xl text-slate-900">₹${rec.price.toLocaleString('en-IN')}</p>
+            </div>
+            <button onclick="closeQuizModal(); addToCart('${rec.name}', ${rec.price}, ${rec.mrp}, 'Queen (78×60×8 in)')" class="btn-coral-glow text-white font-display font-bold text-xs px-5 py-3.5 rounded-full cursor-pointer">
+              Add Match to Cart
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // 11. CREATOR STORY MODAL & NEWSLETTER
+    function openStoryModal(name, role, model, quote) {
+      document.getElementById('story-name').textContent = name;
+      document.getElementById('story-role').textContent = `${role} • Sleeping on ${model}`;
+      document.getElementById('story-quote').textContent = `“${quote}”`;
+      document.getElementById('story-cta').onclick = () => {
+        closeStoryModal();
+        addToCart(model, 10999, 24499, 'Queen (78×60×8 in)');
+      };
+      const m = document.getElementById('story-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeStoryModal() {
+      const m = document.getElementById('story-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Subscribed! Code FIRST50 unlocked for extra ₹2,500 OFF.');
+    }
+  </script>
+</body>
+</html>

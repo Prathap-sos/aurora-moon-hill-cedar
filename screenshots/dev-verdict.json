@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "MATTERS — Sleep objects",
+      "hasCanvas": false,
+      "bodyTextLen": 1054,
+      "bodyTextHash": "ac23aadc13a975acd5ba4c433e6447900507eeb31f38b86c29ca12e19d6b5147",
+      "bodyTextPrefix": "MATTERS Shop by Ritual Mattresses Pillows Covers Bespoke The Jou",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "MATTERS — Sleep objects",
+      "hasCanvas": false,
+      "bodyTextLen": 993,
+      "bodyTextHash": "aafcf8575f7ab4d08ef4ca2fabd68b8c97474948553573562a49705a9eabebd6",
+      "bodyTextPrefix": "MATTERS IN US EU cm MACRO WEAVE · PRELOADED HAND ON CLOTH · DEFE",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
